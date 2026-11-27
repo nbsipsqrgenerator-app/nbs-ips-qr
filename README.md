@@ -45,6 +45,10 @@ choice wins over auto-detection on every later visit.
 Only the *interface* is translated. Parsing always works on the original Serbian
 document text, and the QR payload is always ASCII Latin.
 
+The About, Privacy and Terms pages share the same choice: each page carries all
+three languages and shows the one selected, and switching the language on any page
+switches it everywhere.
+
 ---
 
 ## Features
@@ -195,17 +199,24 @@ A Serbian account written as `BBB-CCCCCCCCCC-KK` becomes an 18-digit string:
 
 ## Self-hosting
 
-The app is fully static — deploying it is just copying these four files into a
+The app is fully static — deploying it is just copying these files into a
 web root. There is **no build step**.
 
 Files:
 
 - `index.html` — the app (vanilla HTML/CSS/JS)
+- `about.html`, `privacy.html`, `terms.html` — About, Privacy policy and Terms of use,
+  each in all three interface languages
+- `site.js` + `site.css` — shared by every page: language choice, the footer with links
+  to the pages above, base layout
 - `qrcode.min.js` — the QR encoder ([qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator))
 - `pdf.min.js` + `pdf.worker.min.js` — [pdf.js](https://github.com/mozilla/pdf.js) for in-browser PDF text extraction
 
-All four must sit in the same directory so the relative `<script src>` tags and
-the PDF worker (`pdf.worker.min.js`) resolve.
+All of them must sit in the same directory so the relative links, `<script src>`
+tags and the PDF worker (`pdf.worker.min.js`) resolve.
+
+Pages reference `site.js?v=N` and `site.css?v=N`. Bump `N` in all four HTML files
+whenever either file changes, so browsers holding a cached copy fetch the new one.
 
 ### Local development
 
@@ -216,9 +227,9 @@ the PDF worker (`pdf.worker.min.js`) resolve.
 
 ### Deploying
 
-`deploy.sh` copies the four app files to one or more hosts over SSH, staging in
+`deploy.sh` copies the app files to one or more hosts over SSH, staging in
 `/tmp` and installing with `sudo` (so the web root need not be writable by the
-SSH user), then verifies the deployed `index.html` checksum on each host.
+SSH user), then verifies the checksum of every deployed file on each host.
 
 Hosts are **not** stored in this repository. Configure them either as environment
 variables or in a local, untracked `deploy.env` next to the script:
@@ -319,3 +330,4 @@ before making any payment.
 MIT — see [LICENSE](LICENSE).
 
 Bundled `qrcode-generator` is © Kazuhiko Arase, MIT licensed.
+Bundled `pdf.js` is © Mozilla, Apache License 2.0.

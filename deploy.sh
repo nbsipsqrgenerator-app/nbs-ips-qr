@@ -37,14 +37,15 @@ if [ -z "$HOSTS" ]; then
 fi
 
 # The files that make up the app. Everything else (docs, scripts, git) stays local.
-FILES=(index.html qrcode.min.js pdf.min.js pdf.worker.min.js)
+FILES=(index.html about.html privacy.html terms.html site.js site.css
+       qrcode.min.js pdf.min.js pdf.worker.min.js)
 
 for f in "${FILES[@]}"; do
   [ -f "$f" ] || { echo "error: missing $f" >&2; exit 1; }
 done
 
-LOCAL_SUM="$(shasum -a 256 index.html | cut -d' ' -f1)"
-echo "index.html sha256: $LOCAL_SUM"
+LOCAL_SUM="$(shasum -a 256 "${FILES[@]}" | cut -d' ' -f1 | shasum -a 256 | cut -d' ' -f1)"
+echo "sha256 of all ${#FILES[@]} files: $LOCAL_SUM"
 
 for host in $HOSTS; do
   echo "==> $host:$REMOTE_DIR"
@@ -59,7 +60,7 @@ for host in $HOSTS; do
     && rm -rf /tmp/qrpay-deploy"
 
   # Verify what the node actually has on disk matches what we just sent.
-  REMOTE_SUM="$(ssh "$host" "sha256sum '$REMOTE_DIR/index.html' | cut -d' ' -f1")"
+  REMOTE_SUM="$(ssh "$host" "cd '$REMOTE_DIR' && sha256sum ${FILES[*]} | cut -d' ' -f1 | sha256sum | cut -d' ' -f1")"
   if [ "$REMOTE_SUM" = "$LOCAL_SUM" ]; then
     echo "    ok — checksum matches"
   else

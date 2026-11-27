@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O servisu — NBS IPS QR Generator</title>
+  <link rel="stylesheet" href="site.css?v=1">
+  <script src="site.js?v=1"></script>
+</head>
+<body>
+
+<div class="container page">
+  <div class="topbar">
+    <a id="backLink" class="back" href="./">← Nazad na generator</a>
+    <select id="langSel" class="langsel">
+      <option value="sr">Srpski</option>
+      <option value="ru">Русский</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <article lang="sr" data-title="O servisu">
+    <h1>O servisu</h1>
+    <p class="lead">NBS IPS QR Generator je besplatan alat koji od vašeg dokumenta za plaćanje pravi IPS QR kod.
+      Kod skenirate u aplikaciji svoje banke (opcija „IPS skeniraj“) i nalog je već popunjen — ne morate ručno da
+      prepisujete račun, iznos i poziv na broj.</p>
+
+    <h2>Kako se koristi</h2>
+    <ol>
+      <li>Prevucite PDF dokumenta u polje za otpremanje ili nalepite njegov tekst.</li>
+      <li>Polja se popunjavaju automatski. Uporedite svako polje sa originalnim dokumentom.</li>
+      <li>Skenirajte QR kod u aplikaciji banke i tamo potvrdite plaćanje.</li>
+    </ol>
+
+    <h2>Podržani dokumenti</h2>
+    <ul>
+      <li><b>Prekršajni nalog</b>, na primer kazna za prekoračenje brzine. Ako dokument nudi plaćanje polovine
+        kazne u roku, iznos se automatski deli na pola.</li>
+      <li><b>Ekološka naknada</b> — obaveštenje o stanju duga za naknadu za zaštitu i unapređivanje životne
+        sredine. Primalac (budžet grada ili opštine) čita se iz zaglavlja dokumenta.</li>
+    </ul>
+    <p>Vrsta dokumenta prepoznaje se automatski.</p>
+
+    <h2>Vaši podaci ostaju kod vas</h2>
+    <p>Dokument se obrađuje isključivo u vašem pregledaču. Ništa se ne šalje na server — ni PDF, ni tekst, ni
+      gotov QR kod. Više u <a href="privacy.html">Politici privatnosti</a>.</p>
+
+    <h2>Nije zvaničan servis</h2>
+    <p>Ovo je nezavisan alat. Nije povezan sa Narodnom bankom Srbije, Ministarstvom unutrašnjih poslova, gradskim
+      i opštinskim upravama niti sa bankama. QR kod je u skladu sa NBS IPS standardom, ali za tačnost podataka
+      uvek odgovara onaj ko plaća. Pogledajte <a href="terms.html">Uslove korišćenja</a>.</p>
+
+    <h2>Otvoreni kod</h2>
+    <p>Izvorni kod je otvoren i dostupan na <a href="https://github.com/nbsipsqrgenerator-app/nbs-ips-qr">GitHub-u</a> pod
+      MIT licencom. Servis koristi biblioteke
+      <a href="https://github.com/kazuhikoarase/qrcode-generator">qrcode-generator</a> (Kazuhiko Arase, MIT) i
+      <a href="https://github.com/mozilla/pdf.js">pdf.js</a> (Mozilla, Apache 2.0).</p>
+
+    <h2>Kontakt</h2>
+    <p>Pitanja, greške i predlozi:
+      <a href="https://github.com/nbsipsqrgenerator-app/nbs-ips-qr/issues">GitHub Issues</a>.</p>
+  </article>
+
+  <article lang="ru" data-title="О сервисе">
+    <h1>О сервисе</h1>
+    <p class="lead">NBS IPS QR Generator — бесплатный инструмент, который делает из вашего платёжного документа
+      IPS QR-код. Вы сканируете код в приложении своего банка (функция «IPS skeniraj»), и платёж уже заполнен:
+      не нужно вручную переписывать счёт, сумму и позив на број.</p>
+
+    <h2>Как пользоваться</h2>
+    <ol>
+      <li>Перетащите PDF документа в поле загрузки или вставьте его текст.</li>
+      <li>Поля заполнятся сами. Сверьте каждое с оригиналом документа.</li>
+      <li>Отсканируйте QR-код в приложении банка и подтвердите платёж там.</li>
+    </ol>
+
+    <h2>Какие документы поддерживаются</h2>
+    <ul>
+      <li><b>Штраф за скорость</b> (prekršajni nalog). Если документ позволяет заплатить половину штрафа в срок,
+        сумма автоматически делится пополам.</li>
+      <li><b>Эко-такса</b> — уведомление о задолженности по сбору за защиту и улучшение окружающей среды
+        (naknada za zaštitu i unapređivanje životne sredine). Получатель — бюджет города или общины — берётся
+        из шапки документа.</li>
+    </ul>
+    <p>Тип документа определяется автоматически.</p>
+
+    <h2>Ваши данные остаются у вас</h2>
+    <p>Документ обрабатывается только в вашем браузере. На сервер ничего не отправляется — ни PDF, ни текст, ни
+      готовый QR-код. Подробнее — в <a href="privacy.html">Политике конфиденциальности</a>.</p>
+
+    <h2>Это не официальный сервис</h2>
+    <p>Это независимый инструмент. Он не связан с Народным банком Сербии, МВД, городскими и общинными
+      управами и банками. QR-код соответствует стандарту NBS IPS, но за правильность данных всегда отвечает
+      тот, кто платит. См. <a href="terms.html">Условия использования</a>.</p>
+
+    <h2>Открытый код</h2>
+    <p>Исходный код открыт и доступен на <a href="https://github.com/nbsipsqrgenerator-app/nbs-ips-qr">GitHub</a> под
+      лицензией MIT. Сервис использует библиотеки
+      <a href="https://github.com/kazuhikoarase/qrcode-generator">qrcode-generator</a> (Kazuhiko Arase, MIT) и
+      <a href="https://github.com/mozilla/pdf.js">pdf.js</a> (Mozilla, Apache 2.0).</p>
+
+    <h2>Связь</h2>
+    <p>Вопросы, ошибки и предложения —
+      в <a href="https://github.com/nbsipsqrgenerator-app/nbs-ips-qr/issues">GitHub Issues</a>.</p>
+  </article>
+
+  <article lang="en" data-title="About">
+    <h1>About</h1>
+    <p class="lead">NBS IPS QR Generator is a free tool that turns your payment document into an IPS QR code.
+      Scan the code in your bank's app (“IPS skeniraj”) and the payment is already filled in — no retyping the
+      account, amount and reference number.</p>
+
+    <h2>How to use it</h2>
+    <ol>
+      <li>Drop the document's PDF onto the upload area, or paste its text.</li>
+      <li>The fields fill in automatically. Check each one against the original document.</li>
+      <li>Scan the QR code in your bank's app and confirm the payment there.</li>
+    </ol>
+
+    <h2>Supported documents</h2>
+    <ul>
+      <li><b>Speeding fine</b> (prekršajni nalog). If the document lets you pay half the fine by the deadline,
+        the amount is halved automatically.</li>
+      <li><b>Eco fee</b> — the debt notice for the environmental protection fee (naknada za zaštitu i
+        unapređivanje životne sredine). The recipient, the city or municipality budget, is read from the
+        letterhead.</li>
+    </ul>
+    <p>The document type is detected automatically.</p>
+
+    <h2>Your data stays with you</h2>
+    <p>The document is processed only in your browser. Nothing is sent to a server — not the PDF, not the text,
+      not the finished QR code. See the <a href="privacy.html">Privacy policy</a>.</p>
+
+    <h2>Not an official service</h2>
+    <p>This is an independent tool, not affiliated with the National Bank of Serbia, the Ministry of the
+      Interior, city or municipal administrations, or any bank. The QR code follows the NBS IPS standard, but the
+      person paying is always responsible for the data being correct. See the <a href="terms.html">Terms of
+      use</a>.</p>
+
+    <h2>Open source</h2>
+    <p>The source code is open and available on <a href="https://github.com/nbsipsqrgenerator-app/nbs-ips-qr">GitHub</a>
+      under the MIT licence. The service uses
+      <a href="https://github.com/kazuhikoarase/qrcode-generator">qrcode-generator</a> (Kazuhiko Arase, MIT) and
+      <a href="https://github.com/mozilla/pdf.js">pdf.js</a> (Mozilla, Apache 2.0).</p>
+
+    <h2>Contact</h2>
+    <p>Questions, bugs and suggestions:
+      <a href="https://github.com/nbsipsqrgenerator-app/nbs-ips-qr/issues">GitHub Issues</a>.</p>
+  </article>
+</div>
+
+<footer id="siteFooter" class="site-footer wide"></footer>
+<script>Site.page();</script>
+
+</body>
+</html>
